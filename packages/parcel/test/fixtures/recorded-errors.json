@@ -1,0 +1,6 @@
+{
+  "_recorded": "2026-12-13. Bodies are verbatim; Parcel sends application/json for each.",
+  "invalidKey": { "status": 401, "body": { "success": false, "error_message": "Account not found" } },
+  "missingKey": { "status": 401, "body": { "success": false, "error_message": "No API key provided" } },
+  "addUnsupportedCarrier": { "status": 400, "body": { "success": false, "error_message": "Unsupported carrier code was submitted" } }
+}

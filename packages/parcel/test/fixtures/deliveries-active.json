@@ -1,0 +1,36 @@
+{
+  "success": true,
+  "deliveries": [
+    {
+      "carrier_code": "ups",
+      "description": "Desk lamp",
+      "status_code": 4,
+      "tracking_number": "1Z999AA10123456784",
+      "date_expected": "2026-12-13",
+      "events": [
+        { "event": "Out for delivery", "date": "2026-12-13 07:02", "location": "Springfield, IL" },
+        { "event": "Arrived at facility", "date": "2026-12-12 22:41", "location": "Springfield, IL" },
+        { "event": "Departed facility", "date": "2026-12-12 03:10" },
+        { "event": "Label created", "date": "2026-12-10 15:00", "additional": "Shipper created a label" }
+      ]
+    },
+    {
+      "carrier_code": "usps",
+      "description": "Books",
+      "status_code": 2,
+      "tracking_number": "9400100000000000000000",
+      "date_expected": "2026-12-15",
+      "date_expected_end": "2026-12-16",
+      "events": [{ "event": "In transit", "date": "2026-12-12 18:00" }],
+      "some_future_field": { "kept": true }
+    },
+    {
+      "carrier_code": "apple",
+      "description": "Phone case",
+      "status_code": 8,
+      "tracking_number": "W000000000",
+      "extra_information": "order@example.com",
+      "events": []
+    }
+  ]
+}
