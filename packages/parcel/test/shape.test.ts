@@ -35,3 +35,19 @@ describe('shapeDelivery', () => {
     expect(shaped).toMatchObject({ carrier: { code: 'gone', name: 'gone' }, expected: null, last_event: null });
   });
 });
+
+describe('icon assets', () => {
+  test('serves a PNG, an ICO and an SVG at the well-known paths, and nothing else', async () => {
+    const { iconResponse } = await import('../src');
+    const get = (path: string, method = 'GET') => iconResponse(new Request(`https://x.test${path}`, { method }));
+    const png = new Uint8Array(await get('/icon.png')!.arrayBuffer());
+    expect([...png.slice(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    const ico = new Uint8Array(await get('/favicon.ico')!.arrayBuffer());
+    expect([...ico.slice(0, 4)]).toEqual([0, 0, 1, 0]);
+    expect(await get('/favicon.svg')!.text()).toStartWith('<svg');
+    expect(get('/icon.svg')!.headers.get('Content-Type')).toBe('image/svg+xml');
+    expect(get('/icon.png', 'HEAD')!.body).toBeNull();
+    expect(get('/icon.png', 'POST')).toBeNull();
+    expect(get('/mcp')).toBeNull();
+  });
+});

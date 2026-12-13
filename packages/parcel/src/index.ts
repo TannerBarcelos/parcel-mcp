@@ -6,3 +6,4 @@ export * from './carriers';
 export * from './shape';
 export * from './log';
 export * from './account-api';
+export * from './icon';

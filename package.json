@@ -15,7 +15,8 @@
     "carriers:sync": "bun scripts/sync-carriers.ts",
     "contract": "bun scripts/contract.ts",
     "deploy": "bun run --filter './workers/mcp' deploy && bun run --filter './workers/auth' deploy",
-    "e2e": "bun scripts/e2e.ts"
+    "e2e": "bun scripts/e2e.ts",
+    "icon": "bun scripts/make-icon.ts"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "1.11.3",

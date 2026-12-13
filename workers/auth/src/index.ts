@@ -9,7 +9,7 @@ import { getAgentByName, type Agent } from 'agents'
 import { WorkerEntrypoint, env } from 'cloudflare:workers'
 import { Hono } from 'hono'
 import { z } from 'zod'
-import { PARCEL_KEY_SHAPE, log, requestId, validTimezone, type AuthProps, type KeyValidation, type ParcelAccountKeyCheck } from '@parcel-mcp/parcel'
+import { PARCEL_KEY_SHAPE, iconResponse, log, requestId, validTimezone, type AuthProps, type KeyValidation, type ParcelAccountKeyCheck } from '@parcel-mcp/parcel'
 import { accountIdFor } from './account-id'
 import { pageHeaders, renderAuthorize } from './authorize'
 
@@ -160,7 +160,7 @@ app.all('*', c => authorizationServer.fetch(c.req.raw, c.env, c.executionCtx as 
 
 export default class AuthServer extends WorkerEntrypoint<AuthBindings> {
   fetch(request: Request) {
-    return app.fetch(request, this.env, this.ctx)
+    return iconResponse(request) ?? app.fetch(request, this.env, this.ctx)
   }
 
   /** Called by the MCP Worker over the AUTH_SERVER service binding. */
