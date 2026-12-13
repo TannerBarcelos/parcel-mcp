@@ -1,0 +1,30 @@
+{
+  "name": "parcel-mcp",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "workers/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter './workers/*' dev",
+    "types": "bun run --filter './workers/*' types",
+    "typecheck": "bun run --filter './*/*' typecheck && tsc --noEmit -p scripts",
+    "test:unit": "bun test packages",
+    "test:worker": "bun run --filter './workers/*' test",
+    "test": "bun run test:unit && bun run test:worker",
+    "carriers:sync": "bun scripts/sync-carriers.ts",
+    "contract": "bun scripts/contract.ts",
+    "deploy": "bun run --filter './workers/mcp' deploy && bun run --filter './workers/auth' deploy",
+    "e2e": "bun scripts/e2e.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.11.3",
+    "@msw/cloudflare": "0.2.0",
+    "@types/bun": "1.4.5",
+    "msw": "3.0.10",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.173.1",
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

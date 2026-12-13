@@ -1,0 +1,29 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "parcel-mcp",
+  "main": "src/index.ts",
+  // The newest date the pinned workerd supports; move it forward when Wrangler is upgraded.
+  "compatibility_date": "2026-12-08",
+  // agents/mcp/server uses AsyncLocalStorage. global_fetch_strictly_public only silences the OAuth
+  // library's CIMD warning here (CIMD runs in the auth Worker); Parcel's API is public either way.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "upload_source_maps": true,
+  "dev": { "port": 8787 },
+  "durable_objects": {
+    "bindings": [{ "name": "PARCEL_ACCOUNT", "class_name": "ParcelAccount" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ParcelAccount"] }],
+  "services": [{ "binding": "AUTH_SERVER", "service": "parcel-mcp-auth" }],
+  // Production values. Local dev overrides the URLs in .dev.vars (see .dev.vars.example).
+  "vars": {
+    "MCP_SERVER_URL": "https://parcel-mcp.barcelos-m-tanner.workers.dev/mcp",
+    "AUTH_SERVER_URL": "https://parcel-mcp-auth.barcelos-m-tanner.workers.dev",
+    "READ_RESERVE": "4",
+    "ADD_RESERVE": "2"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  }
+}

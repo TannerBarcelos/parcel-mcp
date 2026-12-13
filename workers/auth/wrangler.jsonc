@@ -1,0 +1,28 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "parcel-mcp-auth",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-08",
+  // global_fetch_strictly_public is required for Client ID Metadata Documents (SSRF protection).
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "upload_source_maps": true,
+  "dev": { "port": 8788 },
+  // Created with `bunx wrangler kv namespace create OAUTH_KV`.
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "956dd18a70164c3aa99aa90962a8d924" }],
+  // The MCP Worker defines ParcelAccount, so key validation is counted and cached like any other read.
+  "durable_objects": {
+    "bindings": [{ "name": "PARCEL_ACCOUNT", "class_name": "ParcelAccount", "script_name": "parcel-mcp" }]
+  },
+  // POST /authorize, per client IP: stops the page being used to test stolen keys or burn someone's reads.
+  "ratelimits": [{ "name": "AUTHORIZE_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+  // Production values. Local dev overrides them in .dev.vars (see .dev.vars.example).
+  "vars": {
+    "ISSUER": "https://parcel-mcp-auth.barcelos-m-tanner.workers.dev",
+    "MCP_SERVER_URL": "https://parcel-mcp.barcelos-m-tanner.workers.dev/mcp"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  }
+}

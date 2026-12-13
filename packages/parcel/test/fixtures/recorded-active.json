@@ -1,0 +1,13 @@
+{
+  "_recorded": "2026-12-13, GET /external/deliveries/?filter_mode=active, HTTP 200. Description and tracking number replaced with fakes; event text replaced with a generic UPS status.",
+  "success": true,
+  "deliveries": [
+    {
+      "carrier_code": "ups",
+      "description": "Headphones",
+      "status_code": 8,
+      "tracking_number": "1Z999AA10123456784",
+      "events": [{ "event": "Shipper created a label, UPS has not received the package yet.", "date": "2026-12-11 16:05" }]
+    }
+  ]
+}
