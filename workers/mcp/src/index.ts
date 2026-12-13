@@ -6,7 +6,7 @@ import {
 } from '@cloudflare/workers-oauth-provider'
 import { createMcpHandler } from 'agents/mcp/server'
 import { env } from 'cloudflare:workers'
-import { requestId, type AuthProps } from '@parcel-mcp/parcel'
+import { iconResponse, requestId, type AuthProps } from '@parcel-mcp/parcel'
 import { createServer, type Session } from './server'
 
 export { ParcelAccount } from './account'
@@ -43,8 +43,10 @@ const resourceServer = new OAuthResourceServer<McpBindings, AuthProps>({
 
 export default {
   fetch(request, workerEnv, ctx) {
-    // An unauthenticated health check, routed before the resource server.
+    // The health check and the icon are public, so they're routed before the resource server.
     if (new URL(request.url).pathname === '/health') return Response.json({ ok: true })
+    const icon = iconResponse(request)
+    if (icon) return icon
     return resourceServer.fetch(request, workerEnv, ctx)
   },
 } satisfies ExportedHandler<McpBindings>

@@ -25,6 +25,21 @@ describe('HTTP layer', () => {
     expect(response.headers.get('WWW-Authenticate')).toContain('resource_metadata=')
   })
 
+  it('serves the icon without a token', async () => {
+    const response = await callWorker(new Request('http://localhost:8787/favicon.ico'), testEnv(newProps(), tokens))
+    expect(response.status).toBe(200)
+    expect(response.headers.get('Content-Type')).toBe('image/x-icon')
+  })
+
+  it('advertises its icons in serverInfo', async () => {
+    mockParcel()
+    const client = await connect(testEnv(newProps(), tokens), 'read')
+    expect(client.getServerVersion()).toMatchObject({
+      name: 'parcel', title: 'Parcel',
+      icons: [{ src: 'http://localhost:8787/icon.svg', mimeType: 'image/svg+xml' }, { src: 'http://localhost:8787/icon.png', sizes: ['192x192'] }],
+    })
+  })
+
   it('lists three tools for a read token and four for a write token', async () => {
     mockParcel()
     const workerEnv = testEnv(newProps(), tokens)

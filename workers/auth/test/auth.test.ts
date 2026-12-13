@@ -93,6 +93,10 @@ describe('GET /authorize', () => {
     expect(page.headers.get('Content-Security-Policy')).toContain("frame-ancestors 'none'")
     expect(page.headers.get('X-Frame-Options')).toBe('DENY')
     expect(page.headers.get('Cache-Control')).toContain('no-store')
+    expect(html).toContain('<link rel="icon" href="/favicon.svg"')
+    const icon = await fetchAuth('/favicon.svg')
+    expect(icon.status).toBe(200)
+    expect(icon.headers.get('Content-Type')).toBe('image/svg+xml')
   })
 
   it('escapes a client name chosen by the client', async () => {
