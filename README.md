@@ -1,6 +1,7 @@
 # parcel-mcp
 
 An MCP server for the [Parcel](https://parcelapp.net) delivery-tracking app, for Claude and Claude Code.
+To run it yourself, follow [usage.md](usage.md).
 It runs as two Cloudflare Workers: an OAuth authorization server that collects each user's Parcel API key,
 and an MCP server whose tools sit on a per-key Durable Object that caches Parcel's data and counts its quotas.
 
